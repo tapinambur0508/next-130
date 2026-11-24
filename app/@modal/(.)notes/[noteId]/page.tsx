@@ -1,11 +1,11 @@
-import {getNote} from "@/services/note";
+import { getNote } from "@/services/note";
 
 import Modal from "@/components/Modal/Modal";
 
 import ReadMoreClient from "./ReadMore.client";
 
 interface NoteProps {
-  params: Promise<{ noteId: string }>
+  params: Promise<{ noteId: string }>;
 }
 
 async function NotePreview({ params }: NoteProps) {
@@ -29,7 +29,7 @@ async function NotePreview({ params }: NoteProps) {
 
       <ReadMoreClient noteId={note.id} />
     </Modal>
-  )
+  );
 }
 
 export default NotePreview;

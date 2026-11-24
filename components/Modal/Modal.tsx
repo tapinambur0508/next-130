@@ -11,7 +11,7 @@ function Modal({ children }: ModalProps) {
 
   const close = () => {
     router.back();
-  }
+  };
 
   return (
     <div

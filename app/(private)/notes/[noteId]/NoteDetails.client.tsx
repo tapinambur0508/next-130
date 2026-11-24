@@ -31,9 +31,7 @@ function NoteDetailsClient() {
   }
 
   if (noteQ.isError) {
-    return (
-      <p className="mt-6 text-sm text-red-600">{noteQ.error.message}</p>
-    );
+    return <p className="mt-6 text-sm text-red-600">{noteQ.error.message}</p>;
   }
 
   if (noteQ.isSuccess) {
@@ -42,15 +40,23 @@ function NoteDetailsClient() {
     return (
       <div className="mt-6 space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <h1 className="text-3xl font-semibold tracking-tight">{note.title}</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">
+            {note.title}
+          </h1>
           <div className="flex flex-wrap gap-2">
             {isEdit !== true && (
-              <button className={buttonClassName} onClick={() => setIsEdit(true)}>
+              <button
+                className={buttonClassName}
+                onClick={() => setIsEdit(true)}
+              >
                 Edit
               </button>
             )}
             {isEdit === true && (
-              <button className={buttonClassName} onClick={() => setIsEdit(false)}>
+              <button
+                className={buttonClassName}
+                onClick={() => setIsEdit(false)}
+              >
                 Close
               </button>
             )}

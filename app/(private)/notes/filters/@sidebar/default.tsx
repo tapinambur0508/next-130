@@ -16,16 +16,19 @@ async function Sidebar() {
             All categories
           </Link>
         </li>
-        {categories.map(category => (
+        {categories.map((category) => (
           <li key={category.id}>
-            <Link href={`/notes/filters/${category.id}`} className={linkClassName}>
+            <Link
+              href={`/notes/filters/${category.id}`}
+              className={linkClassName}
+            >
               {category.name}
             </Link>
           </li>
         ))}
       </ul>
     </nav>
-  )
+  );
 }
 
 export default Sidebar;

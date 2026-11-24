@@ -1,12 +1,12 @@
 "use client";
 
-import type {Note} from "@/types/note";
+import type { Note } from "@/types/note";
 
 interface ReadMoreClientProps {
-  noteId: Note["id"]
-} 
+  noteId: Note["id"];
+}
 
-function ReadMoreClient({noteId}: ReadMoreClientProps) {
+function ReadMoreClient({ noteId }: ReadMoreClientProps) {
   return (
     <button
       onClick={() => (window.location.href = `/notes/${noteId}`)}
@@ -14,7 +14,7 @@ function ReadMoreClient({noteId}: ReadMoreClientProps) {
     >
       Read more
     </button>
-  )
+  );
 }
 
 export default ReadMoreClient;

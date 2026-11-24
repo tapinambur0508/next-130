@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "media.timeout.com",
+      },
+    ],
+  },
 };
 
 export default nextConfig;

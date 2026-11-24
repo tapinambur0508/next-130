@@ -23,7 +23,9 @@ async function NoteFiltersList({ params }: NoteFiltersProps) {
 function NoteFilters({ params }: NoteFiltersProps) {
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">Notes by category</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">
+        Notes by category
+      </h1>
 
       <Suspense
         fallback={
