@@ -1,28 +1,30 @@
 import Link from "next/link";
 
-import { getCategories } from "@/services/category";
+import { getTags } from "@/services/tag";
 
 const linkClassName =
   "block rounded-md px-3 py-2 text-neutral-700 transition-colors hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-900";
 
 async function Sidebar() {
-  const categories = await getCategories();
+  const tags = await getTags();
 
   return (
     <nav>
       <ul className="flex flex-col gap-1 text-sm">
         <li>
-          <Link href="/notes/filters/all" className={linkClassName}>
-            All categories
+          <Link href="/notes/actions/create" className={linkClassName}>
+            Create
           </Link>
         </li>
-        {categories.map((category) => (
-          <li key={category.id}>
-            <Link
-              href={`/notes/filters/${category.id}`}
-              className={linkClassName}
-            >
-              {category.name}
+        <li>
+          <Link href="/notes/filters/all" className={linkClassName}>
+            All tags
+          </Link>
+        </li>
+        {tags.map((tag) => (
+          <li key={tag}>
+            <Link href={`/notes/filters/${tag}`} className={linkClassName}>
+              {tag}
             </Link>
           </li>
         ))}

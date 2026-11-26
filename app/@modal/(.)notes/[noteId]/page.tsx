@@ -21,7 +21,7 @@ async function NotePreview({ params }: NoteProps) {
       </p>
       <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-500">
         <span className="inline-flex rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600 dark:bg-neutral-900 dark:text-neutral-300">
-          {note.category.name}
+          {note.tag}
         </span>
         <span>|</span>
         <span>{new Date(note.createdAt).toLocaleString()}</span>

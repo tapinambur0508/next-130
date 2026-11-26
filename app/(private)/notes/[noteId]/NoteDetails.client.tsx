@@ -108,7 +108,7 @@ function NoteDetailsClient() {
               {note.content}
             </p>
             <span className="inline-flex rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-600 dark:bg-neutral-900 dark:text-neutral-300">
-              {note.category.name}
+              {note.tag}
             </span>
           </div>
         )}

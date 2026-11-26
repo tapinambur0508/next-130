@@ -5,17 +5,13 @@ import { getNotes } from "@/services/note";
 import NoteList from "@/components/NoteList/NoteList";
 
 interface NoteFiltersProps {
-  params: Promise<{ categoryId: string[] }>;
+  params: Promise<{ tags: string[] }>;
 }
 
 async function NoteFiltersList({ params }: NoteFiltersProps) {
-  const { categoryId } = await params;
+  const { tags } = await params;
 
-  console.log({ categoryId });
-
-  const response = await getNotes(
-    categoryId[0] === "all" ? undefined : categoryId[0],
-  );
+  const response = await getNotes(tags[0] === "all" ? undefined : tags[0]);
 
   return <NoteList notes={response.notes} />;
 }
@@ -23,9 +19,7 @@ async function NoteFiltersList({ params }: NoteFiltersProps) {
 function NoteFilters({ params }: NoteFiltersProps) {
   return (
     <div>
-      <h1 className="text-3xl font-semibold tracking-tight">
-        Notes by category
-      </h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Notes by tag</h1>
 
       <Suspense
         fallback={
