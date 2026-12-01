@@ -1,13 +1,6 @@
-import axios from "axios";
+import { API } from "@/lib/api";
 
 import type { Note, NoteCreatePayload } from "@/types/note";
-
-const API = axios.create({
-  baseURL: "https://api.haponov.pp.ua/",
-  headers: {
-    Authorization: "Bearer 123456789",
-  },
-});
 
 export async function getNotes(
   tag?: string,

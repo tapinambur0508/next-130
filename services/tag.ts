@@ -1,15 +1,8 @@
-import axios from "axios";
+import { API } from "@/lib/api";
 
 import type { Tag } from "@/types/tag";
 
-const API = axios.create({
-  baseURL: "https://api.haponov.pp.ua/",
-  headers: {
-    Authorization: "Bearer 123456789",
-  },
-});
-
 export async function getTags(): Promise<Tag[]> {
-  const { data } = await API.get<Tag[]>("/tags");
+  const { data } = await API.get<Tag[]>("http://localhost:3000/api/tags");
   return data;
 }

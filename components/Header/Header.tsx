@@ -45,6 +45,23 @@ async function Header() {
               Control panel
             </Link>
           </li>
+
+          <li>
+            <Link
+              href="/sign-in"
+              className="transition-colors hover:text-foreground"
+            >
+              Sign in
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/sign-up"
+              className="transition-colors hover:text-foreground"
+            >
+              Sign up
+            </Link>
+          </li>
         </ul>
       </nav>
     </header>
