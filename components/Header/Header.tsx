@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import UserMenu from "./UserMenu.client";
+
 async function Header() {
   return (
     <header className="border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
@@ -46,22 +48,7 @@ async function Header() {
             </Link>
           </li>
 
-          <li>
-            <Link
-              href="/sign-in"
-              className="transition-colors hover:text-foreground"
-            >
-              Sign in
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/sign-up"
-              className="transition-colors hover:text-foreground"
-            >
-              Sign up
-            </Link>
-          </li>
+          <UserMenu />
         </ul>
       </nav>
     </header>

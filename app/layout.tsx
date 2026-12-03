@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, BBH_Bogle } from "next/font/google";
 
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import TanstackProvider from "@/components/TanstackProvider/TanstackProvider";
 
 import "./globals.css";
@@ -21,6 +22,10 @@ const roboto = BBH_Bogle({
   weight: "400",
   variable: "--font-roboto",
   subsets: ["latin"],
+  // No size-adjust metrics exist for this family. An explicit fallback skips that
+  // lookup in Turbopack; adjustFontFallback does the same for the webpack loader.
+  fallback: ["Arial"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -41,12 +46,14 @@ export default function RootLayout({ children, modal }: RootLayoutProps) {
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <TanstackProvider>
-          <Header />
-          <div className="flex flex-1 flex-col">
-            {children}
-            {modal}
-          </div>
-          <Footer />
+          <AuthProvider>
+            <Header />
+            <div className="flex flex-1 flex-col">
+              {children}
+              {modal}
+            </div>
+            <Footer />
+          </AuthProvider>
         </TanstackProvider>
       </body>
     </html>
